@@ -1,0 +1,16 @@
+Django==5.2.15
+django-cors-headers==4.9.0
+djangorestframework==3.17.1
+djangorestframework_simplejwt==5.5.1
+psycopg2-binary==2.9.12
+python-dotenv==1.2.2
+whitenoise==6.8.2
+Pillow==10.2.0
+numpy==1.26.4
+torch==2.2.2
+torchvision==0.17.2
+facenet-pytorch==2.6.0
+deepface==0.0.100
+tensorflow==2.21.0
+tf_keras==2.21.0
+opencv-python==4.11.0.86
