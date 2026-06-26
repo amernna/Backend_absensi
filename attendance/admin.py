@@ -37,7 +37,7 @@ class CustomUserAdmin(UserAdmin):
         ('Pilih Peran Pengguna', {'fields': ('role',)}),
     )
 
-# Daftarkan User dengan kustomisasi baru
+
 admin.site.register(User, CustomUserAdmin)
 
 # ==========================================
@@ -70,20 +70,19 @@ class DosenAdmin(admin.ModelAdmin):
     list_display = ('nidn', 'nama', 'foto_profil')
     search_fields = ('nidn', 'user__first_name', 'user__last_name')
 
-# --- TABEL KRS (KELAS) ---
+
 @admin.register(Kelas)
 class KelasAdmin(admin.ModelAdmin):
     list_display = ('nama_kelas', 'mata_kuliah', 'dosen')
     list_filter = ('mata_kuliah', 'dosen')
     filter_horizontal = ('mahasiswa_terdaftar',) 
 
-# --- TABEL SESI ABSENSI YANG SUDAH DIPERBARUI ---
 @admin.register(SesiAbsensi)
 class SesiAbsensiAdmin(admin.ModelAdmin):
     list_display = ('get_nama_kelas', 'get_mata_kuliah', 'pertemuan_ke', 'lokasi_absensi', 'mode_kelas', 'is_open', 'waktu_mulai')
     list_filter = ('is_open', 'mode_kelas', 'lokasi_absensi', 'kelas__mata_kuliah', 'kelas__dosen')
 
-    # PELINDUNG UNTUK DATA LAMA
+
     def get_nama_kelas(self, obj):
         return obj.kelas.nama_kelas if obj.kelas else "Tanpa Kelas (Data Lama)"
     get_nama_kelas.short_description = 'Kelas'
@@ -97,7 +96,6 @@ class KehadiranAdmin(admin.ModelAdmin):
     list_display = ('mahasiswa', 'get_sesi', 'status', 'waktu_absen')
     list_filter = ('status', 'sesi_absensi__kelas__mata_kuliah')
 
-    # PELINDUNG UNTUK DATA LAMA
     def get_sesi(self, obj):
         if obj.sesi_absensi and obj.sesi_absensi.kelas:
             return f"{obj.sesi_absensi.kelas.mata_kuliah.nama} (P-{obj.sesi_absensi.pertemuan_ke})"

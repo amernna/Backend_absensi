@@ -244,7 +244,7 @@ class VerifyAttendanceAPI(APIView):
             if not user_lat or not user_lon:
                 return Response({'error': 'Lokasi wajib dikirim untuk kelas offline.'}, status=400)
 
-            #  Cek Jarak GPS (Geofencing)
+
             try:
                 jarak_meter = hitung_jarak_haversine(
                     float(user_lat), float(user_lon), 
@@ -257,7 +257,7 @@ class VerifyAttendanceAPI(APIView):
             except ValueError:
                 return Response({'error': 'Format koordinat GPS tidak valid.'}, status=400)
 
-        # 4. Deteksi dan Ekstraksi Wajah (FaceNet)
+
         try:
             img = decode_base64_image(image_b64)
             img_np = np.array(img)
@@ -1348,10 +1348,11 @@ class DosenReportAPI(APIView):
                 elif period != 'semester':
                     return Response({'error': 'Periode laporan tidak valid.'}, status=400)
                 
-                recent_sessions = filtered_sesi.order_by('-waktu_mulai')[:5]
+                sesi_to_process = filtered_sesi.order_by('pertemuan_ke')
+                
                 logs_data = []
                 
-                for sesi in recent_sessions:
+                for sesi in sesi_to_process: # Loop menggunakan variabel baru
                     fulfilled_count = Kehadiran.objects.filter(sesi_absensi=sesi, status__in=FULFILLED_ATTENDANCE_STATUSES).count()
                     waktu = sesi.waktu_mulai
                     if timezone.is_naive(waktu): waktu = timezone.make_aware(waktu)

@@ -17,10 +17,8 @@ from .views import (
 )
 
 urlpatterns = [
-    # Jalur Login
     path('api/login/', CustomLoginAPI.as_view(), name='login'),
     
-    # Jalur Absensi & AI (Untuk Mahasiswa)
     path('api/register-face/', RegisterFaceAPI.as_view(), name='register-face'),
     path('api/verify-attendance/', VerifyAttendanceAPI.as_view(), name='verify-attendance'), 
     
@@ -28,10 +26,8 @@ urlpatterns = [
     path('api/history/', HistoryAPI.as_view(), name='history'),
     path('api/pengajuan-absensi/', PengajuanAbsensiAPI.as_view(), name='pengajuan-absensi'),
     
-    # Jalur Profil Umum
     path('api/profile/', ProfileAPI.as_view(), name='profile-api'),
 
-    # Jalur Khusus Dosen
     path('api/dosen/monitoring/', LiveMonitoringAPI.as_view(), name='dosen_monitoring'),
     path('api/dosen/schedule/', DosenScheduleAPI.as_view(), name='dosen_schedule'), 
     path('api/dosen/lokasi/', LokasiAbsensiAPI.as_view(), name='dosen_lokasi'), 

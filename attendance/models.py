@@ -39,12 +39,10 @@ class Mahasiswa(models.Model):
     no_hp = models.CharField(max_length=15, blank=True, null=True) 
     foto_profil = models.ImageField(upload_to='profil/', blank=True, null=True)
     
-    # "Brankas" untuk menyimpan 512 matriks angka hasil ekstraksi FaceNet
     face_embedding = models.JSONField(blank=True, null=True) 
 
     @property
     def nama(self):
-        # Otomatis mengambil nama lengkap dari tabel User untuk views.py
         return self.user.get_full_name() or self.user.username
 
     def __str__(self):
@@ -80,7 +78,6 @@ class Kelas(models.Model):
     dosen = models.ForeignKey(Dosen, on_delete=models.CASCADE, related_name='kelas_diampu')
     nama_kelas = models.CharField(max_length=50, help_text="Contoh: TI-6A, Sistem Cerdas Pagi")
     
-    # Relasi penting untuk mencatat siapa saja yang mengambil kelas ini
     mahasiswa_terdaftar = models.ManyToManyField(Mahasiswa, related_name='kelas_diambil', blank=True)
 
     def __str__(self):
@@ -118,7 +115,6 @@ class SesiAbsensi(models.Model):
     is_open = models.BooleanField(default=False) 
     mode_kelas = models.CharField(max_length=10, choices=MODE_KELAS_CHOICES, default='OFFLINE')
     
-    # Titik Koordinat Pusat & Radius Geofencing (Default ke area kampus STT Payakumbuh)
     latitude_pusat = models.FloatField(default=-0.249512)
     longitude_pusat = models.FloatField(default=100.627465)
     radius_toleransi = models.FloatField(default=50.0) # Dalam meter
@@ -144,18 +140,16 @@ class Kehadiran(models.Model):
     waktu_absen = models.DateTimeField(default=timezone.now) 
     status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='HADIR')
     
-    # Bukti verifikasi biometrik dan GPS untuk laporan
     skor_kemiripan_wajah = models.FloatField(null=True, blank=True)
     jarak_geofence = models.FloatField(null=True, blank=True) 
     
-    # Ganti nama agar langsung cocok dengan API Pop-up Modal
     foto_absen = models.ImageField(upload_to='captured_scans/', blank=True, null=True) 
 
     class Meta:
         unique_together = ('mahasiswa', 'sesi_absensi')
 
     def __str__(self):
-        # Update penamaan string agar aman jika kelas belum diset
+
         nama_matkul = self.sesi_absensi.kelas.mata_kuliah.nama if self.sesi_absensi.kelas else "Tidak Diketahui"
         return f"{self.mahasiswa.nama} - {nama_matkul} ({self.status})"
 
